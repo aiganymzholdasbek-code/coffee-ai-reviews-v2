@@ -1,56 +1,83 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Analytics — CoffeePulse AI</title>
-  <link rel="stylesheet" href="./css/styles.css" />
-</head>
-<body>
-  <header class="site-header">
-    <div class="container">
-      <a class="brand" href="./index.html">CoffeePulse AI</a>
-      <nav>
-        <a href="./index.html">Home</a>
-        <a href="./analytics.html">Analytics</a>
-        <a href="./ai-studio.html">AI Studio</a>
-        <a href="./ai-agent.html">AI Agent</a>
-        <a href="./about.html">About</a>
-      </nav>
-    </div>
-  </header>
+(() => {
+  const listEl = document.getElementById("reviews-list");
+  const filterEl = document.getElementById("category-filter");
+  const avgEl = document.getElementById("avg-rating");
+  const countEl = document.getElementById("reviews-count");
 
-  <main class="container">
-    <h1>Reviews Analytics</h1>
-    <p>Filter customer reviews by category and monitor average rating.</p>
+  if (!listEl) return;
 
-    <section class="controls">
-      <label for="category-filter">Category:</label>
-      <select id="category-filter">
-        <option value="All">All</option>
-        <option value="Coffee">Coffee</option>
-        <option value="Service">Service</option>
-        <option value="Pricing">Pricing</option>
-        <option value="Ambiance">Ambiance</option>
-        <option value="Pastry">Pastry</option>
-      </select>
-    </section>
+  let reviews = [];
 
-    <section class="stats">
-      <div class="stat-card">
-        <span>Reviews</span>
-        <strong id="reviews-count">0</strong>
-      </div>
-      <div class="stat-card">
-        <span>Average Rating</span>
-        <strong id="avg-rating">0.0</strong>
-      </div>
-    </section>
+  const initials = (name = "") =>
+    name
+      .split(" ")
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0].toUpperCase())
+      .join("") || "CP";
 
-    <section id="reviews-list" class="reviews-list"></section>
-  </main>
+  const sentimentClass = (sentiment = "") => {
+    const s = sentiment.toLowerCase();
+    if (s.includes("pos")) return "positive";
+    if (s.includes("neg")) return "negative";
+    return "";
+  };
 
-  <script src="./js/common.js" defer></script>
-  <script src="./js/analytics.js" defer></script>
-</body>
-</html>
+  function render() {
+    const selected = filterEl ? filterEl.value : "All";
+    const items =
+      selected === "All"
+        ? reviews
+        : reviews.filter((r) => r.category === selected);
+
+    if (countEl) countEl.textContent = String(items.length);
+    if (avgEl) {
+      const avg = items.length
+        ? (
+            items.reduce((acc, r) => acc + Number(r.rating || 0), 0) /
+            items.length
+          ).toFixed(1)
+        : "0.0";
+      avgEl.textContent = avg;
+    }
+
+    listEl.innerHTML =
+      items
+        .map((r) => {
+          const rating = Number(r.rating || 0);
+          const stars = "★".repeat(Math.max(0, Math.min(5, Math.round(rating))));
+          return `
+            <article class="review-card">
+              <div class="review-top">
+                <div class="reviewer">
+                  <div class="avatar">${initials(r.customer)}</div>
+                  <div>
+                    <strong>${r.customer || "Guest"}</strong>
+                    <div class="review-meta">${r.category || "General"}</div>
+                  </div>
+                </div>
+                <span class="badge ${sentimentClass(r.sentiment)}">${r.sentiment || "Neutral"}</span>
+              </div>
+              <p class="review-comment">${r.comment || ""}</p>
+              <div class="review-rating">${stars} ${rating.toFixed(1)}</div>
+            </article>
+          `;
+        })
+        .join("") || `<div class="card"><p>No reviews found for this category.</p></div>`;
+  }
+
+  fetch("./data/reviews.json")
+    .then((res) => {
+      if (!res.ok) throw new Error("Failed to load reviews.json");
+      return res.json();
+    })
+    .then((data) => {
+      reviews = Array.isArray(data) ? data : [];
+      render();
+    })
+    .catch((err) => {
+      listEl.innerHTML = `<div class="card"><p>Error loading reviews: ${err.message}</p></div>`;
+    });
+
+  filterEl?.addEventListener("change", render);
+})();
