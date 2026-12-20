@@ -382,3 +382,42 @@ select {
   font-size: 0.9rem;
   text-align: center;
 }
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.page-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.page-btn:hover:not(:disabled) {
+  background: #efe6dc;
+}
+
+.page-btn.active {
+  background: var(--coffee);
+  color: #fff;
+  border-color: var(--coffee);
+}
+
+.page-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.page-info {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0 6px;
+}
