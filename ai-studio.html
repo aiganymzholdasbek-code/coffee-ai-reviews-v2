@@ -22,12 +22,37 @@
 
   <main class="container">
     <h1>AI Studio</h1>
-    <p>Prompt templates and review summarization workflows for coffee shop teams.</p>
-    <section class="card">
-      <h2>Weekly Digest Prompt</h2>
-      <p>Summarize customer feedback into top praise points, recurring complaints, and one operational action.</p>
+    <p class="lead">Prompt templates and review summarization workflows for coffee shop teams.</p>
+
+    <section class="reviews-list">
+      <article class="card">
+        <h3>Weekly Digest Prompt</h3>
+        <p>Summarize customer feedback into top praise points, recurring complaints, and one operational action.</p>
+        <p class="review-meta">Input: 55 reviews · Output: Executive summary + SLA priorities</p>
+      </article>
+
+      <article class="card">
+        <h3>Category Root-Cause Prompt</h3>
+        <p>Group negative reviews by Coffee, Service, Pricing, Ambiance, and Pastry to detect peak-hour bottlenecks.</p>
+        <p class="review-meta">Input: Filtered JSON slice · Output: Issue frequency table</p>
+      </article>
+
+      <article class="card">
+        <h3>Menu &amp; Pricing Audit Prompt</h3>
+        <p>Highlight mentions of milk surcharges, portion sizes, and seasonal pastries to guide promotions.</p>
+        <p class="review-meta">Input: Pricing &amp; Pastry tags · Output: Price sensitivity notes</p>
+      </article>
+    </section>
+
+    <section class="card" style="margin-top: 20px;">
+      <h3>Example Workflow</h3>
+      <p>1. Filter reviews on <strong>Analytics</strong> by category. 2. Copy the matching prompt template above. 3. Generate a weekly action brief for baristas and shift leads.</p>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">CoffeePulse AI · 2026</div>
+  </footer>
 
   <script src="./js/common.js" defer></script>
 </body>
