@@ -1,0 +1,7 @@
+[
+  { "id": 1, "customer": "Anna K.", "category": "Coffee", "rating": 5, "sentiment": "Positive", "comment": "Rich espresso and smooth flat white." },
+  { "id": 2, "customer": "Mark T.", "category": "Service", "rating": 4, "sentiment": "Positive", "comment": "Friendly baristas even during rush hour." },
+  { "id": 3, "customer": "Dana S.", "category": "Pricing", "rating": 2, "sentiment": "Negative", "comment": "Oat milk surcharge feels a bit high." },
+  { "id": 4, "customer": "Leo M.", "category": "Ambiance", "rating": 5, "sentiment": "Positive", "comment": "Quiet corner tables for studying." },
+  { "id": 5, "customer": "Sofia R.", "category": "Pastry", "rating": 4, "sentiment": "Positive", "comment": "Fresh almond croissants in the morning." }
+]
