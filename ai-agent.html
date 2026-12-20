@@ -22,12 +22,43 @@
 
   <main class="container">
     <h1>AI Agent</h1>
-    <p>Draft polite, on-brand replies to customer reviews.</p>
-    <section class="card">
-      <h2>Sample Response</h2>
-      <p>Thank you for sharing your feedback. We appreciate your support and are reviewing your note with our team.</p>
+    <p class="lead">Draft polite, on-brand replies to customer reviews.</p>
+
+    <section class="reviews-list">
+      <article class="card">
+        <div class="review-top">
+          <h3>Positive Review Reply</h3>
+          <span class="badge positive">Positive</span>
+        </div>
+        <p class="review-comment">“Thank you for sharing your feedback! We’re thrilled you enjoyed the drink and hope to welcome you back soon.”</p>
+      </article>
+
+      <article class="card">
+        <div class="review-top">
+          <h3>Neutral Review Reply</h3>
+          <span class="badge">Neutral</span>
+        </div>
+        <p class="review-comment">“Appreciate the honest note. We’re refining our rush-hour prep so your next visit feels even smoother.”</p>
+      </article>
+
+      <article class="card">
+        <div class="review-top">
+          <h3>Negative Review Reply</h3>
+          <span class="badge negative">Negative</span>
+        </div>
+        <p class="review-comment">“Sorry this visit missed the mark. We’ve logged your comment for the shift manager and would love to make it right.”</p>
+      </article>
+    </section>
+
+    <section class="card" style="margin-top: 20px;">
+      <h3>Guardrails</h3>
+      <p>Never blame customers, keep apologies concise, acknowledge concrete details (temperature, wait time, pricing), and invite direct follow-up.</p>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">CoffeePulse AI · 2026</div>
+  </footer>
 
   <script src="./js/common.js" defer></script>
 </body>
