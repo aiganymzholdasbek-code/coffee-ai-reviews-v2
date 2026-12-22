@@ -421,3 +421,17 @@ select {
   color: var(--muted);
   margin: 0 6px;
 }
+.music-toggle {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 999;
+  width: auto;
+  padding: 8px 14px;
+  border: 1px solid #4a2c1d;
+  border-radius: 999px;
+  background: #f6efe6;
+  color: #4a2c1d;
+  font-size: 14px;
+  cursor: pointer;
+}
